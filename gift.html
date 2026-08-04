@@ -1,0 +1,1042 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>0806 HBD Coupons</title>
+    <style>
+      :root {
+        --home-bg: #f9eff7;
+        --panel: #f6eaee;
+        --ink: #41161c;
+        --rose: #ff879b;
+        --rose-soft: #ffdbe4;
+        --ticket-cream: #fff9e7;
+        --ticket-blue: #edf7ff;
+        --ticket-pink: #f8e2e5;
+        --gift-red: #e94352;
+        --gift-red-deep: #ae1e2d;
+        --gift-red-dark: #7f1721;
+        --gift-gold: #f6bf45;
+        --gift-gold-deep: #c77d1e;
+        --paper-shadow: 0 30px 70px rgba(65, 22, 28, 0.15);
+        --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+        --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+        --font-display: "Industry", "Avenir Next Condensed", "Arial Narrow", "PingFang TC", sans-serif;
+        --font-body: "Avenir Next", "PingFang TC", "Noto Sans TC", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        overflow: hidden;
+        background: var(--home-bg);
+        color: var(--ink);
+        font-family: var(--font-body);
+      }
+
+      body {
+        display: grid;
+        place-items: center;
+      }
+
+      img {
+        -webkit-user-drag: none;
+        user-select: none;
+      }
+
+      .mobile-stage {
+        position: relative;
+        width: min(100vw, 402px);
+        height: 100dvh;
+        min-height: 640px;
+        max-height: 874px;
+        overflow: hidden;
+        background: var(--home-bg);
+        isolation: isolate;
+      }
+
+      .screen {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        pointer-events: none;
+        transform: scale(0.985);
+        transition:
+          opacity 520ms var(--ease-out),
+          transform 680ms var(--ease-out);
+      }
+
+      .screen.active {
+        opacity: 1;
+        pointer-events: auto;
+        transform: scale(1);
+      }
+
+      .home-screen {
+        cursor: pointer;
+        background: var(--home-bg);
+      }
+
+      .home-card {
+        position: absolute;
+        top: clamp(38px, 5.6dvh, 49px);
+        left: 50%;
+        width: min(330px, calc(100vw - 72px));
+        height: min(825px, calc(100dvh - clamp(38px, 5.6dvh, 49px)));
+        transform: translateX(-50%);
+        overflow: hidden;
+        background: var(--panel);
+        border-radius: 999px 999px 0 0 / 230px 230px 0 0;
+        box-shadow: var(--paper-shadow);
+      }
+
+      .home-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.18) 0 34%, transparent 34.5%),
+          linear-gradient(180deg, rgba(255, 255, 255, 0.24), transparent 36%);
+        opacity: 0.9;
+        pointer-events: none;
+      }
+
+      .home-card::after {
+        content: none;
+      }
+
+      .star-mark {
+        position: absolute;
+        top: clamp(78px, 15.5dvh, 136px);
+        left: 50%;
+        width: 106px;
+        height: 106px;
+        color: var(--ink);
+        transform: translateX(-50%) rotate(-11.84deg);
+        animation: starPulse 2.4s ease-in-out infinite alternate;
+      }
+
+      .home-title {
+        position: absolute;
+        top: clamp(198px, 30.3dvh, 265px);
+        left: 50%;
+        width: min(300px, 88%);
+        transform: translateX(-50%);
+        display: grid;
+        gap: 14px;
+        text-align: center;
+        z-index: 2;
+      }
+
+      .home-title h1 {
+        margin: 0;
+        color: var(--ink);
+        font-family: var(--font-display);
+        font-size: clamp(2.95rem, 12vw, 3rem);
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: 0;
+      }
+
+      .home-title p {
+        margin: 0;
+        color: var(--ink);
+        font-family: var(--font-display);
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1.2;
+        letter-spacing: 0.02em;
+      }
+
+      .gift-stage {
+        position: absolute;
+        top: clamp(344px, 44.5dvh, 392px);
+        left: 50%;
+        z-index: 3;
+        width: 250px;
+        height: 210px;
+        display: grid;
+        place-items: center;
+        perspective: 850px;
+        transform: translateX(-50%);
+      }
+
+      .gift-shadow {
+        position: absolute;
+        left: 50%;
+        bottom: 9px;
+        width: 188px;
+        height: 30px;
+        border-radius: 50%;
+        background: radial-gradient(ellipse at center, rgba(65, 22, 28, 0.2), transparent 70%);
+        transform: translateX(-50%);
+        filter: blur(3px);
+        animation: shadowBreathe 5.8s ease-in-out infinite;
+      }
+
+      .gift-box {
+        position: relative;
+        width: 172px;
+        height: 172px;
+        transform-style: preserve-3d;
+        animation: giftRotate 5.8s linear infinite;
+        will-change: transform;
+      }
+
+      .gift-base,
+      .gift-lid {
+        position: absolute;
+        left: 50%;
+        transform-style: preserve-3d;
+      }
+
+      .gift-base {
+        top: 74px;
+        width: 132px;
+        height: 92px;
+        margin-left: -66px;
+      }
+
+      .gift-lid {
+        top: 49px;
+        width: 156px;
+        height: 34px;
+        margin-left: -78px;
+      }
+
+      .face {
+        position: absolute;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .face::before,
+      .face::after {
+        content: "";
+        position: absolute;
+        background:
+          linear-gradient(90deg, rgba(255, 255, 255, 0.24), transparent 24% 76%, rgba(134, 77, 9, 0.22)),
+          var(--gift-gold);
+      }
+
+      .base-front,
+      .base-back {
+        width: 132px;
+        height: 92px;
+        background:
+          linear-gradient(135deg, rgba(255, 255, 255, 0.24), transparent 36%),
+          linear-gradient(180deg, var(--gift-red), var(--gift-red-deep));
+      }
+
+      .base-front {
+        transform: translateZ(58px);
+      }
+
+      .base-back {
+        transform: rotateY(180deg) translateZ(58px);
+      }
+
+      .base-left,
+      .base-right {
+        left: 8px;
+        width: 116px;
+        height: 92px;
+        background:
+          linear-gradient(135deg, rgba(255, 255, 255, 0.12), transparent 42%),
+          linear-gradient(180deg, var(--gift-red-deep), var(--gift-red-dark));
+      }
+
+      .base-left {
+        transform: rotateY(-90deg) translateZ(66px);
+      }
+
+      .base-right {
+        transform: rotateY(90deg) translateZ(66px);
+      }
+
+      .base-top,
+      .base-bottom {
+        top: -12px;
+        width: 132px;
+        height: 116px;
+        background:
+          linear-gradient(120deg, rgba(255, 255, 255, 0.32), transparent 45%),
+          linear-gradient(90deg, #ff5a67, var(--gift-red-deep));
+      }
+
+      .base-top {
+        transform: rotateX(90deg) translateZ(58px);
+      }
+
+      .base-bottom {
+        transform: rotateX(-90deg) translateZ(34px);
+      }
+
+      .base-front::before,
+      .base-back::before {
+        top: 0;
+        left: 50%;
+        width: 24px;
+        height: 100%;
+        transform: translateX(-50%);
+      }
+
+      .base-front::after,
+      .base-back::after {
+        top: 29px;
+        left: 0;
+        width: 100%;
+        height: 18px;
+      }
+
+      .base-left::before,
+      .base-right::before {
+        top: 0;
+        left: 50%;
+        width: 20px;
+        height: 100%;
+        transform: translateX(-50%);
+      }
+
+      .base-left::after,
+      .base-right::after {
+        top: 29px;
+        left: 0;
+        width: 100%;
+        height: 18px;
+      }
+
+      .lid-front,
+      .lid-back {
+        width: 156px;
+        height: 34px;
+        background:
+          linear-gradient(135deg, rgba(255, 255, 255, 0.3), transparent 38%),
+          linear-gradient(180deg, #ff4d5b, var(--gift-red-deep));
+      }
+
+      .lid-front {
+        transform: translateZ(64px);
+      }
+
+      .lid-back {
+        transform: rotateY(180deg) translateZ(64px);
+      }
+
+      .lid-left,
+      .lid-right {
+        left: 14px;
+        width: 128px;
+        height: 34px;
+        background:
+          linear-gradient(135deg, rgba(255, 255, 255, 0.12), transparent 42%),
+          linear-gradient(180deg, var(--gift-red-deep), var(--gift-red-dark));
+      }
+
+      .lid-left {
+        transform: rotateY(-90deg) translateZ(78px);
+      }
+
+      .lid-right {
+        transform: rotateY(90deg) translateZ(78px);
+      }
+
+      .lid-top {
+        top: -48px;
+        width: 156px;
+        height: 128px;
+        background:
+          linear-gradient(120deg, rgba(255, 255, 255, 0.36), transparent 42%),
+          linear-gradient(90deg, #ff6470, #c92435);
+        transform: rotateX(90deg) translateZ(64px);
+      }
+
+      .lid-front::before,
+      .lid-back::before,
+      .lid-top::before {
+        top: 0;
+        left: 50%;
+        width: 26px;
+        height: 100%;
+        transform: translateX(-50%);
+      }
+
+      .lid-front::after,
+      .lid-back::after {
+        inset: 0 auto auto 0;
+        width: 100%;
+        height: 12px;
+      }
+
+      .bow {
+        position: absolute;
+        top: 17px;
+        left: 50%;
+        width: 150px;
+        height: 64px;
+        transform: translateX(-50%) translateZ(84px);
+        transform-style: preserve-3d;
+      }
+
+      .bow::before,
+      .bow::after {
+        content: "";
+        position: absolute;
+        top: 8px;
+        width: 58px;
+        height: 34px;
+        border: 12px solid var(--gift-gold);
+        border-color: #ffd86b var(--gift-gold-deep) var(--gift-gold-deep) #ffd86b;
+        border-radius: 58% 44% 58% 42%;
+        background: rgba(255, 220, 111, 0.22);
+        box-shadow: inset 0 7px 8px rgba(255, 255, 255, 0.22);
+      }
+
+      .bow::before {
+        left: 5px;
+        transform: rotateZ(-19deg) rotateY(26deg);
+      }
+
+      .bow::after {
+        right: 5px;
+        transform: rotateZ(19deg) rotateY(-26deg);
+      }
+
+      .bow-knot {
+        position: absolute;
+        top: 17px;
+        left: 50%;
+        width: 36px;
+        height: 30px;
+        border-radius: 40% 55% 45% 55%;
+        background:
+          radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.36), transparent 32%),
+          linear-gradient(135deg, #ffd96d, var(--gift-gold-deep));
+        transform: translateX(-50%) translateZ(20px);
+        box-shadow: 0 10px 18px rgba(65, 22, 28, 0.16);
+      }
+
+      .home-otter {
+        position: absolute;
+        left: 50%;
+        bottom: clamp(36px, 5.9dvh, 52px);
+        z-index: 2;
+        width: min(255px, 78%);
+        height: auto;
+        filter: drop-shadow(0 18px 18px rgba(65, 22, 28, 0.1));
+        transform: translateX(-50%);
+      }
+
+      .home-screen.opening {
+        pointer-events: none;
+      }
+
+      .home-screen.opening .gift-stage {
+        animation: giftOpen 760ms var(--ease-expo) forwards;
+      }
+
+      .home-screen.opening .home-title,
+      .home-screen.opening .star-mark,
+      .home-screen.opening .home-otter {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-12px);
+        transition:
+          opacity 360ms ease,
+          transform 520ms var(--ease-out);
+      }
+
+      .coupon-screen {
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        gap: clamp(10px, 2.2dvh, 18px);
+        padding: max(28px, env(safe-area-inset-top)) 0 max(24px, env(safe-area-inset-bottom));
+        background:
+          radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.68) 0 16%, transparent 16.5%),
+          radial-gradient(circle at 94% 92%, rgba(255, 135, 155, 0.24) 0 25%, transparent 25.5%),
+          linear-gradient(180deg, #fff5f9, var(--home-bg));
+      }
+
+      .coupon-heading {
+        display: grid;
+        gap: 2px;
+        justify-items: center;
+        min-height: 72px;
+        padding-inline: 26px;
+        text-align: center;
+      }
+
+      .coupon-heading p,
+      .coupon-status {
+        margin: 0;
+        color: var(--ink);
+        font-family: var(--font-display);
+        font-size: 0.86rem;
+        line-height: 1.3;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+
+      .coupon-heading h2 {
+        margin: 0;
+        color: var(--ink);
+        font-family: var(--font-display);
+        font-size: clamp(2.5rem, 12vw, 3.1rem);
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: 0;
+      }
+
+      .carousel {
+        position: relative;
+        display: grid;
+        place-items: center;
+        min-height: 370px;
+        perspective: 1200px;
+        touch-action: pan-y;
+        user-select: none;
+        container-type: inline-size;
+      }
+
+      .carousel::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: 54px;
+        width: 270px;
+        height: 42px;
+        border-radius: 50%;
+        background: radial-gradient(ellipse at center, rgba(65, 22, 28, 0.16), transparent 72%);
+        transform: translateX(-50%);
+        filter: blur(5px);
+      }
+
+      .coupon-card {
+        --x: 0px;
+        --rot: 0deg;
+        --tilt: 0deg;
+        --scale: 1;
+        --opacity: 1;
+        --z: 1;
+        position: absolute;
+        width: min(88vw, 362px);
+        aspect-ratio: 2 / 1;
+        opacity: var(--opacity);
+        z-index: var(--z);
+        cursor: pointer;
+        filter: drop-shadow(0 24px 28px rgba(65, 22, 28, 0.2));
+        transform:
+          translateX(var(--x))
+          translateY(var(--y, 0px))
+          rotateY(var(--rot))
+          rotateZ(var(--tilt))
+          scale(var(--scale));
+        transform-style: preserve-3d;
+        transition:
+          transform 600ms var(--ease-out),
+          opacity 380ms var(--ease-out),
+          filter 380ms var(--ease-out);
+      }
+
+      .coupon-card[data-position="0"] {
+        --x: 0px;
+        --rot: 0deg;
+        --tilt: -1deg;
+        --scale: 1;
+        --opacity: 1;
+        --z: 4;
+      }
+
+      .coupon-card[data-position="1"] {
+        --x: clamp(178px, 54cqw, 218px);
+        --rot: -54deg;
+        --tilt: 3deg;
+        --scale: 0.8;
+        --opacity: 0.52;
+        --z: 3;
+      }
+
+      .coupon-card[data-position="-1"] {
+        --x: clamp(-218px, -54cqw, -178px);
+        --rot: 54deg;
+        --tilt: -3deg;
+        --scale: 0.8;
+        --opacity: 0.52;
+        --z: 3;
+      }
+
+      .coupon-card[data-position="2"],
+      .coupon-card[data-position="-2"] {
+        --opacity: 0;
+        --scale: 0.65;
+        pointer-events: none;
+      }
+
+      .coupon-card[data-position="2"] {
+        --x: clamp(300px, 88cqw, 360px);
+        --rot: -65deg;
+      }
+
+      .coupon-card[data-position="-2"] {
+        --x: clamp(-360px, -88cqw, -300px);
+        --rot: 65deg;
+      }
+
+      .coupon-card.is-pressing[data-position="0"] {
+        transform:
+          translateX(var(--x))
+          translateY(1px)
+          rotateY(var(--rot))
+          rotateZ(var(--tilt))
+          scale(0.985);
+      }
+
+      .coupon-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        -webkit-transform-style: preserve-3d;
+        transition: transform 650ms var(--ease-out);
+        will-change: transform;
+      }
+
+      .coupon-card.flipped .coupon-inner {
+        transform: rotateY(180deg);
+      }
+
+      .coupon-face {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        border-radius: 18px;
+        background: var(--ticket-cream);
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        transform: translateZ(0.1px);
+      }
+
+      .coupon-face.back {
+        transform: rotateY(180deg) translateZ(0.1px);
+      }
+
+      .coupon-face img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .coupon-footer {
+        display: grid;
+        gap: 12px;
+        justify-items: center;
+        min-height: 72px;
+        padding-inline: 24px;
+      }
+
+      .dots {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(65, 22, 28, 0.2);
+        transition:
+          width 260ms var(--ease-out),
+          background 260ms var(--ease-out);
+      }
+
+      .dot.active {
+        width: 28px;
+        background: var(--rose);
+      }
+
+      @keyframes giftRotate {
+        0% {
+          transform: rotateX(-13deg) rotateY(0deg) rotateZ(-1deg);
+        }
+        100% {
+          transform: rotateX(-13deg) rotateY(360deg) rotateZ(-1deg);
+        }
+      }
+
+      @keyframes giftOpen {
+        0% {
+          opacity: 1;
+          transform: translateX(-50%) scale(1);
+          filter: blur(0);
+        }
+        68% {
+          opacity: 1;
+          transform: translateX(-50%) scale(1.58);
+          filter: blur(0);
+        }
+        100% {
+          opacity: 0;
+          transform: translateX(-50%) scale(2.04);
+          filter: blur(10px);
+        }
+      }
+
+      @keyframes starPulse {
+        from {
+          opacity: 0.82;
+          transform: translateX(-50%) rotate(-11.84deg) scale(0.96);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(-50%) rotate(-5deg) scale(1.04);
+        }
+      }
+
+      @keyframes shadowBreathe {
+        0%,
+        100% {
+          transform: translateX(-50%) scaleX(0.9);
+          opacity: 0.68;
+        }
+        50% {
+          transform: translateX(-50%) scaleX(1.08);
+          opacity: 0.92;
+        }
+      }
+
+      @media (max-height: 720px) {
+        .home-card {
+          top: 24px;
+          height: calc(100dvh - 24px);
+        }
+
+        .star-mark {
+          top: 58px;
+          width: 82px;
+          height: 82px;
+        }
+
+        .home-title {
+          top: 166px;
+        }
+
+        .home-title h1 {
+          font-size: 2.58rem;
+        }
+
+        .home-title p {
+          font-size: 0.9rem;
+        }
+
+        .gift-stage {
+          top: 278px;
+          transform: translateX(-50%) scale(0.88);
+        }
+
+        .home-otter {
+          bottom: 26px;
+          width: min(218px, 72%);
+        }
+
+        .carousel {
+          min-height: 318px;
+        }
+      }
+
+      @media (max-width: 360px) {
+        .home-card {
+          width: calc(100vw - 52px);
+        }
+
+        .home-title h1 {
+          font-size: 2.58rem;
+        }
+
+        .home-title p {
+          font-size: 0.88rem;
+        }
+
+        .coupon-card {
+          width: 91vw;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 1ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+          transition-duration: 1ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="mobile-stage" aria-live="polite">
+      <section class="screen home-screen active" id="homeScreen" role="button" tabindex="0" aria-label="打開生日禮物">
+        <article class="home-card" aria-hidden="true">
+          <svg class="star-mark" viewBox="0 0 64 64">
+            <path fill="currentColor" d="M32 2l5.4 22.3L58 13.8 43.4 31.8 62 41.5l-22.7-2.3L32 62l-7.3-22.8L2 41.5l18.6-9.7L6 13.8l20.6 10.5L32 2z" />
+          </svg>
+
+          <div class="home-title">
+            <h1>0806 HBD</h1>
+            <p>My Baby My Best Friend</p>
+          </div>
+
+          <div class="gift-stage">
+            <div class="gift-shadow"></div>
+            <div class="gift-box">
+              <div class="gift-lid">
+                <span class="face lid-front"></span>
+                <span class="face lid-back"></span>
+                <span class="face lid-left"></span>
+                <span class="face lid-right"></span>
+                <span class="face lid-top"></span>
+              </div>
+
+              <div class="gift-base">
+                <span class="face base-front"></span>
+                <span class="face base-back"></span>
+                <span class="face base-left"></span>
+                <span class="face base-right"></span>
+                <span class="face base-top"></span>
+                <span class="face base-bottom"></span>
+              </div>
+
+              <div class="bow">
+                <span class="bow-knot"></span>
+              </div>
+            </div>
+          </div>
+
+          <img class="home-otter" src="Otter.png" alt="" />
+        </article>
+      </section>
+
+      <section class="screen coupon-screen" id="couponScreen" aria-label="生日 coupon 列表">
+        <header class="coupon-heading">
+          <p>0806 HBD</p>
+          <h2>Coupons</h2>
+        </header>
+
+        <div class="carousel" id="carousel">
+          <article class="coupon-card" data-index="0" aria-label="A Huge Hug coupon">
+            <div class="coupon-inner">
+              <div class="coupon-face front"><img src="hug_front.png" alt="A Huge Hug coupon front" /></div>
+              <div class="coupon-face back"><img src="hug_back.png" alt="A Huge Hug coupon back" /></div>
+            </div>
+          </article>
+
+          <article class="coupon-card" data-index="1" aria-label="Massage coupon">
+            <div class="coupon-inner">
+              <div class="coupon-face front"><img src="Massage_front.png" alt="Massage coupon front" /></div>
+              <div class="coupon-face back"><img src="Massage_back.png" alt="Massage coupon back" /></div>
+            </div>
+          </article>
+
+          <article class="coupon-card" data-index="2" aria-label="Best Friend coupon">
+            <div class="coupon-inner">
+              <div class="coupon-face front"><img src="Talk_front.png" alt="Best Friend coupon front" /></div>
+              <div class="coupon-face back"><img src="Talk_back.png" alt="Best Friend coupon back" /></div>
+            </div>
+          </article>
+        </div>
+
+        <footer class="coupon-footer">
+          <div class="dots" id="dots" aria-hidden="true"></div>
+          <p class="coupon-status" id="couponStatus">COUPON 01 / 03</p>
+        </footer>
+      </section>
+    </main>
+
+    <script>
+      const homeScreen = document.querySelector("#homeScreen");
+      const couponScreen = document.querySelector("#couponScreen");
+      const cards = [...document.querySelectorAll(".coupon-card")];
+      const dots = document.querySelector("#dots");
+      const couponStatus = document.querySelector("#couponStatus");
+      const carousel = document.querySelector("#carousel");
+
+      let activeIndex = 0;
+      let startX = 0;
+      let startY = 0;
+      let trackingPointer = false;
+      let gestureCard = null;
+      let lastHandledPointerAt = 0;
+      let openingGift = false;
+
+      cards.forEach((_, index) => {
+        const dot = document.createElement("span");
+        dot.className = "dot";
+        dot.dataset.index = String(index);
+        dots.append(dot);
+      });
+
+      function openGift() {
+        if (openingGift || couponScreen.classList.contains("active")) return;
+        openingGift = true;
+        homeScreen.classList.add("opening");
+
+        window.setTimeout(() => {
+          activeIndex = 0;
+          cards.forEach((card) => card.classList.remove("flipped", "is-pressing"));
+          renderCarousel();
+          homeScreen.classList.remove("active", "opening");
+          couponScreen.classList.add("active");
+          openingGift = false;
+        }, 760);
+      }
+
+      function showHome() {
+        couponScreen.classList.remove("active");
+        homeScreen.classList.add("active");
+      }
+
+      function move(step) {
+        activeIndex = (activeIndex + step + cards.length) % cards.length;
+        cards.forEach((card) => card.classList.remove("is-pressing"));
+        renderCarousel();
+      }
+
+      function getPosition(index) {
+        let position = index - activeIndex;
+        if (position > cards.length / 2) position -= cards.length;
+        if (position < -cards.length / 2) position += cards.length;
+        return position;
+      }
+
+      function renderCarousel() {
+        cards.forEach((card, index) => {
+          const position = getPosition(index);
+          card.dataset.position = String(position);
+          card.setAttribute("aria-hidden", position === 0 ? "false" : "true");
+        });
+
+        [...dots.children].forEach((dot, index) => {
+          dot.classList.toggle("active", index === activeIndex);
+        });
+
+        couponStatus.textContent = `COUPON ${String(activeIndex + 1).padStart(2, "0")} / ${String(cards.length).padStart(2, "0")}`;
+      }
+
+      function flipCurrent() {
+        cards[activeIndex].classList.toggle("flipped");
+      }
+
+      function activateCard(card) {
+        if (!card) return;
+
+        const index = Number(card.dataset.index);
+        if (index === activeIndex) {
+          flipCurrent();
+          return;
+        }
+
+        activeIndex = index;
+        renderCarousel();
+      }
+
+      function finishGesture(clientX, clientY, card) {
+        const dx = clientX - startX;
+        const dy = clientY - startY;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          move(dx < 0 ? 1 : -1);
+          return;
+        }
+
+        activateCard(card);
+      }
+
+      homeScreen.addEventListener("click", openGift);
+
+      homeScreen.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openGift();
+        }
+      });
+
+      cards.forEach((card) => {
+        card.addEventListener("pointerdown", () => {
+          if (Number(card.dataset.index) === activeIndex) card.classList.add("is-pressing");
+        });
+
+        card.addEventListener("pointerup", () => {
+          card.classList.remove("is-pressing");
+        });
+
+        card.addEventListener("pointercancel", () => {
+          card.classList.remove("is-pressing");
+        });
+
+        card.addEventListener("click", () => {
+          if (Date.now() - lastHandledPointerAt < 360) return;
+          activateCard(card);
+        });
+      });
+
+      if (window.PointerEvent) {
+        carousel.addEventListener("pointerdown", (event) => {
+          trackingPointer = true;
+          startX = event.clientX;
+          startY = event.clientY;
+          gestureCard = event.target.closest(".coupon-card");
+          carousel.setPointerCapture?.(event.pointerId);
+        });
+
+        carousel.addEventListener("pointerup", (event) => {
+          if (!trackingPointer) return;
+          trackingPointer = false;
+          cards.forEach((card) => card.classList.remove("is-pressing"));
+          finishGesture(event.clientX, event.clientY, gestureCard);
+          gestureCard = null;
+          lastHandledPointerAt = Date.now();
+        });
+
+        carousel.addEventListener("pointercancel", () => {
+          trackingPointer = false;
+          gestureCard = null;
+          cards.forEach((card) => card.classList.remove("is-pressing"));
+        });
+      } else {
+        carousel.addEventListener(
+          "touchstart",
+          (event) => {
+            const touch = event.touches[0];
+            startX = touch.clientX;
+            startY = touch.clientY;
+            gestureCard = event.target.closest(".coupon-card");
+          },
+          { passive: true },
+        );
+
+        carousel.addEventListener("touchend", (event) => {
+          const touch = event.changedTouches[0];
+          finishGesture(touch.clientX, touch.clientY, gestureCard);
+          gestureCard = null;
+        });
+      }
+
+      document.addEventListener("keydown", (event) => {
+        if (!couponScreen.classList.contains("active")) return;
+        if (event.key === "ArrowLeft") move(-1);
+        if (event.key === "ArrowRight") move(1);
+        if (event.key === "Enter" || event.key === " ") flipCurrent();
+        if (event.key === "Escape") showHome();
+      });
+
+      renderCarousel();
+    </script>
+  </body>
+</html>
